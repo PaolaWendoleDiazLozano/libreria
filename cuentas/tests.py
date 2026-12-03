@@ -2,7 +2,6 @@
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 
-
 class PruebasUsuarioPersonalizado(TestCase):
     def test_crear_usuario(self):
         Usuario = get_user_model()
@@ -13,6 +12,8 @@ class PruebasUsuarioPersonalizado(TestCase):
         )
         self.assertEqual(usuario.username, "ana")
         self.assertEqual(usuario.email, "ana@ejemplo.mx")
+        # Reto 3.2.3: comprobar que fecha_nacimiento sea None si no se indica
+        self.assertIsNone(usuario.fecha_nacimiento)
         self.assertTrue(usuario.is_active)
         self.assertFalse(usuario.is_staff)
         self.assertFalse(usuario.is_superuser)

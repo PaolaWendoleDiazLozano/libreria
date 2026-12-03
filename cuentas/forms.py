@@ -6,10 +6,12 @@ from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 class FormularioCreacionUsuario(UserCreationForm):
     class Meta:
         model = get_user_model()
-        fields = ("email", "username")
+        # Reto 3.2.3: se agregó "fecha_nacimiento" al formulario de creación
+        fields = ("email", "username", "fecha_nacimiento")
 
 
 class FormularioCambioUsuario(UserChangeForm):
     class Meta:
         model = get_user_model()
-        fields = ("email", "username")
+        # Reto 3.2.3: se agregó "fecha_nacimiento" al formulario de edición
+        fields = ("email", "username", "fecha_nacimiento")

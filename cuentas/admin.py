@@ -13,4 +13,13 @@ class UsuarioPersonalizadoAdmin(UserAdmin):
     add_form = FormularioCreacionUsuario
     form = FormularioCambioUsuario
     model = UsuarioPersonalizado
-    list_display = ["email", "username", "is_superuser"]
+    # Reto 3.2.3: se agregó "fecha_nacimiento" a la lista del administrador
+    list_display = ["email", "username", "fecha_nacimiento", "is_superuser"]
+
+    # Reto 3.2.3: opcional para mostrar y editar el campo dentro del formulario del admin
+    fieldsets = UserAdmin.fieldsets + (
+        ("Información adicional", {"fields": ("fecha_nacimiento",)}),
+    )
+    add_fieldsets = UserAdmin.add_fieldsets + (
+        ("Información adicional", {"fields": ("fecha_nacimiento",)}),
+    )
