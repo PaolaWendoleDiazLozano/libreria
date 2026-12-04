@@ -36,6 +36,7 @@ class PruebasUsuarioPersonalizado(TestCase):
         self.assertTrue(admin.is_staff)
         self.assertTrue(admin.is_superuser)
 
+
 class PruebasRegistro(TestCase):  # nuevo
     def setUp(self):
         url = reverse("registro")
@@ -69,3 +70,49 @@ class PruebasRegistro(TestCase):  # nuevo
         self.assertRedirects(respuesta, reverse("login"))
         usuario = get_user_model().objects.get(username="lectora")
         self.assertEqual(usuario.email, "lectora@ejemplo.mx")
+
+
+# Reto 3.4: completar las pruebas de autenticación en PruebasSesion
+class PruebasSesion(TestCase):  # Reto 3.4
+    @classmethod
+    def setUpTestData(cls):  # Reto 3.4
+        cls.password = "Clave-segura-2026"
+        cls.usuario = get_user_model().objects.create_user(
+            username="ana",
+            email="ana@ejemplo.mx",
+            password=cls.password,
+        )
+
+    def test_plantilla_login(self):  # Reto 3.4: /cuentas/login/ usa registration/login.html
+        respuesta = self.client.get("/cuentas/login/")
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertTemplateUsed(respuesta, "registration/login.html")
+
+    def test_login_redirige_a_inicio(self):  # Reto 3.4: iniciar sesión redirige a inicio
+        respuesta = self.client.post(
+            "/cuentas/login/",
+            {
+                "username": self.usuario.username,
+                "password": self.password,
+            },
+        )
+        self.assertRedirects(respuesta, reverse("inicio"))
+
+    def test_logout_get_405_y_post_redirige_a_inicio(self):  # Reto 3.4: GET 405 y POST redirige
+        self.client.force_login(self.usuario)
+
+        respuesta_get = self.client.get("/cuentas/logout/")
+        self.assertEqual(respuesta_get.status_code, 405)
+
+        respuesta_post = self.client.post("/cuentas/logout/")
+        self.assertRedirects(respuesta_post, reverse("inicio"))
+
+    def test_inicio_muestra_hola_con_sesion_y_no_sin_ella(self):  # Reto 3.4: "Hola" con/sin sesión
+        url_inicio = reverse("inicio")
+
+        respuesta_sin_sesion = self.client.get(url_inicio)
+        self.assertNotContains(respuesta_sin_sesion, "Hola")
+
+        self.client.force_login(self.usuario)
+        respuesta_con_sesion = self.client.get(url_inicio)
+        self.assertContains(respuesta_con_sesion, "Hola")
