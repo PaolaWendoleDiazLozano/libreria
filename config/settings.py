@@ -31,10 +31,10 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
+    'django.contrib.admin',  # usuarios, grupos, permisos y vistas de autenticación
     'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
+    'django.contrib.contenttypes', # tipos de contenido, usado por los permisos
+    'django.contrib.sessions', # sesiones guardadas en la base de datos
     'django.contrib.messages',
     'django.contrib.staticfiles',
      # Apps locales
@@ -44,10 +44,10 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware', # lee la cookie de sesión
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware', # agrega request.user
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -129,3 +129,6 @@ STATIC_URL = 'estaticos/'
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 AUTH_USER_MODEL = "cuentas.UsuarioPersonalizado"
+
+LOGIN_REDIRECT_URL = "inicio"  # nuevo
+LOGOUT_REDIRECT_URL = "inicio"  # nuevo
