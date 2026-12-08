@@ -37,6 +37,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions', # sesiones guardadas en la base de datos
     'django.contrib.messages',
     'django.contrib.staticfiles',
+     # Paquetes de terceros
+    "crispy_forms",  # nuevo
+    "crispy_bootstrap5",  # nuevo
      # Apps locales
     "cuentas",  # nuevo
     "paginas",  # nuevo
@@ -57,7 +60,8 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / "templates"],  # nuevo],
+        'DIRS': [BASE_DIR / "templates"],  # nuevo
+
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -120,7 +124,9 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'estaticos/'
+STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR / "static"]
+STATIC_ROOT = BASE_DIR / "staticfiles"  # nuevo
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -130,3 +136,7 @@ AUTH_USER_MODEL = "cuentas.UsuarioPersonalizado"
 
 LOGIN_REDIRECT_URL = "inicio"  # nuevo
 LOGOUT_REDIRECT_URL = "inicio"  # nuevo
+
+# Formularios con Bootstrap
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"  # nuevo
+CRISPY_TEMPLATE_PACK = "bootstrap5"  # nuevo
