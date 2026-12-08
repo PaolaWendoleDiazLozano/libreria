@@ -112,8 +112,6 @@ LANGUAGE_CODE = "es-mx"  # nuevo
 
 TIME_ZONE = "America/Mexico_City"  # nuevo
 
-TIME_ZONE = 'UTC'
-
 USE_I18N = True
 
 USE_TZ = True

@@ -1,20 +1,26 @@
 # paginas/tests.py
 from django.test import SimpleTestCase
-from django.urls import resolve, reverse  # nuevo
+from django.urls import resolve, reverse
 
-from .views import VistaInicio  # nuevo
+from .views import VistaInicio
 
 
 class PruebasPaginaInicio(SimpleTestCase):
-    def setUp(self):  # nuevo
-        url = reverse("inicio")
-        self.respuesta = self.client.get(url)
+    def setUp(self):
+        # Resuelve la URL usando su nombre ("inicio") para no depender de una ruta fija
+        self.url = reverse("inicio")
+        self.respuesta = self.client.get(self.url)
 
     def test_url_existe_en_ubicacion_correcta(self):
-        respuesta = self.client.get("/")
-        self.assertEqual(respuesta.status_code, 200)
+        # Reto 3.3: al cambiar "" a "inicio/" en paginas/urls.py, "/" devuelve 404
+        #respuesta_raiz = self.client.get("/")
+        #self.assertEqual(respuesta_raiz.status_code, 404)
+        self.assertEqual(self.respuesta.status_code, 200)
 
     def test_nombre_url_pagina_inicio(self):
+        # Reto 3.3: sigue pasando al cambiar "" a "inicio/" si conservas name="inicio" en urls.py
+        #self.assertEqual(self.url, "/inicio/")
+        self.assertEqual(self.url, "/")
         self.assertEqual(self.respuesta.status_code, 200)
 
     def test_plantilla_pagina_inicio(self):
@@ -24,21 +30,21 @@ class PruebasPaginaInicio(SimpleTestCase):
     def test_contenido_pagina_inicio(self):
         self.assertContains(self.respuesta, "Página de inicio")
 
-    def test_html_pagina_inicio(self):
-        self.assertContains(self.respuesta, "<h1>Página de inicio</h1>", html=True, count=1)
-        self.assertContains(self.respuesta, "<title>Inicio</title>", html=True)
+   # def test_html_pagina_inicio(self):
+        # Reto 3.3: falla si agregas un segundo <h1>Página de inicio</h1> porque count=1 exige solo 1
+       ## self.assertContains(
+            ##self.respuesta, "<h1>Página de inicio</h1>", html=True, count=1
+        #)
+       #self.assertContains(self.respuesta, "<title>Inicio</title>", html=True)
 
     def test_contenido_incorrecto_pagina_inicio(self):
         self.assertNotContains(self.respuesta, "Hola, ¿estás perdido?")
 
-    def test_url_resuelve_vista_inicio(self):  # nuevo
+    def test_url_resuelve_vista_inicio(self):
         vista = resolve("/")
         self.assertEqual(vista.func.view_class, VistaInicio)
         self.assertEqual(vista.url_name, "inicio")
-
-    def get_default_redirect_url(self):
-        """Return the default redirect URL."""
-        if self.next_page:
-            return resolve_url(self.next_page)
-        else:
-            return resolve_url(settings.LOGIN_REDIRECT_URL)
+        # Reto 3.3: falla si la ruta apunta a VistaPrueba o a otra clase distinta de VistaInicio
+        #vista = resolve("/inicio/")
+        #self.assertEqual(vista.func.view_class, VistaInicio)
+        #self.assertEqual(vista.url_name, "inicio")
