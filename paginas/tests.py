@@ -4,6 +4,7 @@ from django.urls import resolve, reverse
 
 from .views import VistaAcercaDe, VistaInicio  # nuevo
 
+
 class PruebasPaginaInicio(SimpleTestCase):
     def setUp(self):
         # Resuelve la URL usando su nombre ("inicio") para no depender de una ruta fija
@@ -48,6 +49,7 @@ class PruebasPaginaInicio(SimpleTestCase):
         #self.assertEqual(vista.func.view_class, VistaInicio)
         #self.assertEqual(vista.url_name, "inicio")
 
+
 class PruebasPaginaAcercaDe(SimpleTestCase):  # nuevo
     def setUp(self):
         url = reverse("acerca_de")
@@ -70,3 +72,15 @@ class PruebasPaginaAcercaDe(SimpleTestCase):  # nuevo
         self.assertContains(self.respuesta, "/static/css/base.css")
         self.assertContains(self.respuesta, "/static/js/base.js")
         self.assertContains(self.respuesta, "/static/img/logo.svg", count=2)
+
+    def test_pie_de_pagina_tiene_span_anio(self):
+        # Reto 3.5: verifica que el pie de página contenga <span id="anio"></span>
+        html = self.respuesta.content.decode("utf-8")
+        inicio_footer = html.find("<footer")
+        fin_footer = html.find("</footer>")
+
+        self.assertNotEqual(inicio_footer, -1)
+        self.assertNotEqual(fin_footer, -1)
+
+        contenido_footer = html[inicio_footer:fin_footer]
+        self.assertIn('<span id="anio"></span>', contenido_footer)

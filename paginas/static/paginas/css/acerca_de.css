@@ -1,0 +1,19 @@
+/*RETO 3.5*/
+/* paginas/static/paginas/css/acerca_de.css */
+main h1 {
+  color: #1f4e78;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+main .d-flex.align-items-center.gap-4 {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+main .d-flex.align-items-center.gap-4 p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
