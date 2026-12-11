@@ -1,7 +1,12 @@
 <!-- templates/inicio.html -->
 {% extends "_base.html" %}
+{% load static %}
 
 {% block titulo %}Inicio{% endblock titulo %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'paginas/css/paginas.css' %}">
+{% endblock extra_css %}
 
 {% block contenido %}
   <h1>Página de inicio</h1>
