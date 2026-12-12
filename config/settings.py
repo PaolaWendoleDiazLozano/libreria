@@ -44,6 +44,11 @@ INSTALLED_APPS = [
     "crispy_bootstrap5",  # nuevo
     "allauth",  # nuevo
     "allauth.account",  # nuevo
+    "allauth.socialaccount",  # nuevo
+    "allauth.socialaccount.providers.discord",  # nuevo
+    "allauth.socialaccount.providers.github",  # nuevo
+    "allauth.socialaccount.providers.gitlab",  # nuevo
+    "allauth.socialaccount.providers.google",  # nuevo
      # Apps locales
     "cuentas",  # nuevo
     "paginas",  # nuevo
@@ -159,3 +164,17 @@ ACCOUNT_SESSION_REMEMBER = True  # nuevo
 
 # Mensajes con las clases de alerta de Bootstrap
 MESSAGE_TAGS = {messages.ERROR: "danger"}  # nuevo
+
+# Reto 4.1.1: Paso temporal (correo obligatorio + usuario opcional; login con cualquiera de los dos)
+# ACCOUNT_SIGNUP_FIELDS = ["email*", "username"]
+# ACCOUNT_LOGIN_METHODS = {"email", "username"}
+
+# Reto 4.1.1:
+LOGIN_REDIRECT_URL = "inicio"
+LOGOUT_REDIRECT_URL = "inicio"
+
+ACCOUNT_LOGIN_METHODS = {"email"}
+ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
+ACCOUNT_SESSION_REMEMBER = True
+ACCOUNT_LOGIN_BY_CODE_ENABLED = False
+ACCOUNT_LOGOUT_REDIRECT_URL = "inicio"

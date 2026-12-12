@@ -35,12 +35,18 @@
         </ul>
         <ul class="navbar-nav">
           {% if user.is_authenticated %}
+            <!-- Reto 4.1.1: Menú desplegable con enlace a cambiar contraseña y cerrar sesión -->
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" role="button"
                  data-bs-toggle="dropdown" aria-expanded="false">
                 {{ user.email }}
               </a>
               <ul class="dropdown-menu dropdown-menu-end">
+                <!-- Reto 4.1.1: Enlace a cambiar contraseña -->
+                <li>
+                  <a class="dropdown-item" href="{% url 'account_change_password' %}">Cambiar contraseña</a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
                 <li>
                   <form action="{% url 'account_logout' %}" method="post">
                     {% csrf_token %}

@@ -3,6 +3,7 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import resolve, reverse
 
+
 class PruebasUsuarioPersonalizado(TestCase):
     def test_crear_usuario(self):
         Usuario = get_user_model()
@@ -31,6 +32,7 @@ class PruebasUsuarioPersonalizado(TestCase):
         self.assertTrue(admin.is_active)
         self.assertTrue(admin.is_staff)
         self.assertTrue(admin.is_superuser)
+
 
 class PruebasRegistro(TestCase):
     def setUp(self):
@@ -91,4 +93,23 @@ class PruebasIngreso(TestCase):
             {"login": "ana", "password": "Clave-segura-2026"},
         )
         self.assertEqual(respuesta.status_code, 200)
+        self.assertFalse(respuesta.wsgi_request.user.is_authenticated)
+
+
+# Reto 4.1.1: Prueba unitaria de cierre de sesión mediante POST
+class PruebasCierreSesion(TestCase):
+    def setUp(self):
+        self.email = "ana@ejemplo.mx"
+        self.password = "Clave-segura-2026"
+        get_user_model().objects.create_user(
+            username="ana",
+            email=self.email,
+            password=self.password,
+        )
+
+    def test_cierre_sesion_post(self):
+        self.client.login(login=self.email, password=self.password)
+        respuesta = self.client.post(reverse("account_logout"))
+        self.assertRedirects(respuesta, reverse("inicio"))
+        self.assertNotIn("_auth_user_id", self.client.session)
         self.assertFalse(respuesta.wsgi_request.user.is_authenticated)

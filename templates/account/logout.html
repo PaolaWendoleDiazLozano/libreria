@@ -1,0 +1,19 @@
+﻿{% extends "allauth/layouts/base.html" %}
+{% load i18n %}
+
+{% block head_title %}{% trans "Sign Out" %}{% endblock head_title %}
+
+{% block content %}
+  <!-- Reto 4.1.1: Página personalizada de confirmación para cerrar sesión -->
+  <h1 class="h3 mb-3">Cerrar sesión</h1>
+  <p>¿Seguro que deseas cerrar sesión?</p>
+
+  <form method="post" action="{% url 'account_logout' %}" class="d-flex gap-2">
+    {% csrf_token %}
+    {% if redirect_field_value %}
+      <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">
+    {% endif %}
+    <button type="submit" class="btn btn-primary">Sí, cerrar sesión</button>
+    <a href="{% url 'inicio' %}" class="btn btn-outline-secondary">Cancelar</a>
+  </form>
+{% endblock content %}
