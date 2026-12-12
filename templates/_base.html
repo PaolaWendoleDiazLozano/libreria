@@ -35,7 +35,7 @@
         </ul>
         <ul class="navbar-nav">
           {% if user.is_authenticated %}
-            <!-- Reto 4.1.1: Menú desplegable con enlace a cambiar contraseña y cerrar sesión -->
+            <!-- Reto 4.1.1: Menú desplegable con enlaces de cuenta y cerrar sesión -->
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" role="button"
                  data-bs-toggle="dropdown" aria-expanded="false">
@@ -45,6 +45,10 @@
                 <!-- Reto 4.1.1: Enlace a cambiar contraseña -->
                 <li>
                   <a class="dropdown-item" href="{% url 'account_change_password' %}">Cambiar contraseña</a>
+                </li>
+                <!-- Reto 4.1.2: Enlace a cuentas conectadas -->
+                <li>
+                  <a class="dropdown-item" href="{% url 'socialaccount_connections' %}">Cuentas conectadas</a>
                 </li>
                 <li><hr class="dropdown-divider"></li>
                 <li>

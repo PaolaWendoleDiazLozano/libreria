@@ -1,7 +1,9 @@
 # cuentas/tests.py
+from urllib.parse import parse_qs, urlparse
+
 from allauth.socialaccount.models import SocialApp  # nuevo
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import resolve, reverse
 
 
@@ -115,6 +117,7 @@ class PruebasCierreSesion(TestCase):
         self.assertNotIn("_auth_user_id", self.client.session)
         self.assertFalse(respuesta.wsgi_request.user.is_authenticated)
 
+
 class PruebasRedesSociales(TestCase):
     proveedores = ["discord", "github", "gitlab", "google"]
 
@@ -148,3 +151,23 @@ class PruebasRedesSociales(TestCase):
         )
         self.assertIn("client_id=id-de-prueba", respuesta["Location"])
         self.assertIn("github%2Flogin%2Fcallback", respuesta["Location"])
+
+    # Reto 4.1.2: Verificar que la redirección de Google incluya prompt=select_account
+    @override_settings(
+        SOCIALACCOUNT_PROVIDERS={
+            "google": {
+                "AUTH_PARAMS": {"prompt": "select_account"},
+            }
+        }
+    )
+    def test_google_redirige_con_prompt_select_account(self):
+        SocialApp.objects.create(
+            provider="google",
+            name="Google",
+            client_id="id-de-prueba",
+            secret="secreto-de-prueba",
+        )
+        respuesta = self.client.post(reverse("google_login"))
+        self.assertEqual(respuesta.status_code, 302)
+        query_params = parse_qs(urlparse(respuesta["Location"]).query)
+        self.assertEqual(query_params.get("prompt"), ["select_account"])

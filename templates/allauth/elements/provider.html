@@ -1,2 +1,10 @@
 <!-- templates/allauth/elements/provider.html -->
-<a class="btn btn-outline-secondary" href="{{ attrs.href }}">Continuar con {{ attrs.name }}</a>
+{% load static %}
+<!-- Reto 4.1.2: Ícono del proveedor junto al texto -->
+<!-- templates/allauth/elements/provider.html -->
+{% with icon_path="img/proveedores/"|add:attrs.provider_id|add:".svg" %}
+<a class="btn btn-outline-secondary d-inline-flex align-items-center gap-2" href="{{ attrs.href }}">
+  <img src="{% static icon_path %}" alt="{{ attrs.name }}" width="20" height="20">
+  <span>Continuar con {{ attrs.name }}</span>
+</a>
+{% endwith %}

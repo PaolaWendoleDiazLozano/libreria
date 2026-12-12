@@ -183,4 +183,10 @@ SOCIALACCOUNT_PROVIDERS = {
     "google": {
         "AUTH_PARAMS": {"prompt": "select_account"},
     },
+    "discord": {
+        "SCOPE": [
+            "identify",
+            "email",
+        ],
+    }
 }
