@@ -1,6 +1,5 @@
 # cuentas/tests.py
 from urllib.parse import parse_qs, urlparse
-
 from allauth.socialaccount.models import SocialApp  # nuevo
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
@@ -118,6 +117,7 @@ class PruebasCierreSesion(TestCase):
         self.assertFalse(respuesta.wsgi_request.user.is_authenticated)
 
 
+@override_settings(SOCIALACCOUNT_PROVIDERS={})
 class PruebasRedesSociales(TestCase):
     proveedores = ["discord", "github", "gitlab", "google"]
 
