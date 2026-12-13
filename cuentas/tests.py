@@ -171,3 +171,25 @@ class PruebasRedesSociales(TestCase):
         self.assertEqual(respuesta.status_code, 302)
         query_params = parse_qs(urlparse(respuesta["Location"]).query)
         self.assertEqual(query_params.get("prompt"), ["select_account"])
+
+    # Reto 4.2: Variables de entorno - Google configurado vía APPS en SOCIALACCOUNT_PROVIDERS
+    @override_settings(
+        SOCIALACCOUNT_PROVIDERS={
+            "google": {
+                "APPS": [
+                    {
+                        "client_id": "client-id-falso-google",
+                        "secret": "secreto-falso-google",
+                        "key": "",
+                    }
+                ],
+                "AUTH_PARAMS": {"prompt": "select_account"},
+            }
+        }
+    )
+    def test_google_redirige_con_apps_y_prompt_select_account(self):
+        respuesta = self.client.post(reverse("google_login"))
+        self.assertEqual(respuesta.status_code, 302)
+        query_params = parse_qs(urlparse(respuesta["Location"]).query)
+        self.assertEqual(query_params.get("client_id"), ["client-id-falso-google"])
+        self.assertEqual(query_params.get("prompt"), ["select_account"])
