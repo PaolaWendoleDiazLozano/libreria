@@ -155,7 +155,20 @@ AUTHENTICATION_BACKENDS = [  # nuevo
     "django.contrib.auth.backends.ModelBackend",
     "allauth.account.auth_backends.AuthenticationBackend",
 ]
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"  # nuevo
+#EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"  # nuevo
+EMAIL_BACKEND = env.str(  # nuevo
+    "EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend"
+)
+EMAIL_HOST = env.str("EMAIL_HOST", default="")  # nuevo
+EMAIL_PORT = env.int("EMAIL_PORT", default=465)  # nuevo
+EMAIL_USE_SSL = env.bool("EMAIL_USE_SSL", default=True)  # nuevo
+EMAIL_HOST_USER = env.str("EMAIL_HOST_USER", default="")  # nuevo
+EMAIL_HOST_PASSWORD = env.str("EMAIL_HOST_PASSWORD", default="")  # nuevo
+EMAIL_TIMEOUT = 10  # nuevo
+DEFAULT_FROM_EMAIL = env.str(  # nuevo
+    "DEFAULT_FROM_EMAIL", default="Librería <no-responder@localhost>"
+)
+SERVER_EMAIL = DEFAULT_FROM_EMAIL  # nuevo
 
 # Formularios con Bootstrap
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"  # nuevo
@@ -164,6 +177,10 @@ CRISPY_TEMPLATE_PACK = "bootstrap5"  # nuevo
 ACCOUNT_LOGIN_METHODS = {"email"}  # nuevo
 ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]  # nuevo
 ACCOUNT_SESSION_REMEMBER = True  # nuevo
+ACCOUNT_EMAIL_SUBJECT_PREFIX = "[Librería] "  # nuevo
+ACCOUNT_EMAIL_VERIFICATION = "mandatory"  # nuevo
+ACCOUNT_LOGIN_ON_EMAIL_CONFIRMATION = True  # nuevo
+ACCOUNT_EMAIL_NOTIFICATIONS = True  # nuevo
 
 # Mensajes con las clases de alerta de Bootstrap
 MESSAGE_TAGS = {messages.ERROR: "danger"}  # nuevo
