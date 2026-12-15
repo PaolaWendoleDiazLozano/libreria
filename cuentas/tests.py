@@ -248,6 +248,13 @@ class PruebasCorreo(TestCase):
         respuesta = self.client.get(reverse("account_confirm_email", args=["xyz"]))
         self.assertContains(respuesta, "no es válido")
 
+    # Reto 4.3: Email de autenticación - verificar página password_reset_done con "Revisa tu correo"
+    def test_pagina_reinicio_contrasena_enviado(self):
+        url = reverse("account_reset_password_done")
+        respuesta = self.client.get(url)
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, "Revisa tu correo")
+
     def test_reiniciar_contrasena(self):
         usuario = get_user_model().objects.create_user(
             username="ana", email="ana@ejemplo.mx", password="Clave-vieja-2026"
