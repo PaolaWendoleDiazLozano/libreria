@@ -255,6 +255,15 @@ class PruebasCorreo(TestCase):
         self.assertEqual(respuesta.status_code, 200)
         self.assertContains(respuesta, "Revisa tu correo")
 
+    def test_reiniciar_contrasena_correo_inexistente(self):
+        respuesta = self.client.post(
+            reverse("account_reset_password"),
+            {"email": "noexiste@ejemplo.mx"},
+        )
+        self.assertRedirects(respuesta, reverse("account_reset_password_done"))
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].subject, "[Librería] Cuenta desconocida")
+
     def test_reiniciar_contrasena(self):
         usuario = get_user_model().objects.create_user(
             username="ana", email="ana@ejemplo.mx", password="Clave-vieja-2026"
